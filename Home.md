@@ -3,7 +3,7 @@
 ### Introduction
 Holster currently provides a simple API by calling for example, `const holster = Holster()` in either Node or the browser.
 
-This provides access to `holster.get()` and `holster.put()` methods, as well as `holster.wire` which provides access to another set of `get()` and `put()` methods, which are complimentary to the Holster API and use the wire specification directly. See the [examples folder](https://github.com/mblaney/holster/tree/main/examples) for how they can be used to achieve similar goals.
+This provides access to `holster.get()` and `holster.put()` methods, as well as `holster.wire` which provides access to another set of `get()` and `put()` methods, which are complimentary to the Holster API and use the wire specification directly. See the [examples folder](https://github.com/mblaney/holster/tree/main/examples) for how they can be used to achieve similar outcomes.
 
 The Holster API itself uses the wire API, but it's aim is to `get` only strings as keys and `put` a limited set of data types. These are the same as GunDB, ie strings, numbers, objects, `true`, `false` and `null`. The graph data stored on disk consists of nodes referenced by id, which is what the wire API works with. This means the Holster API is responsible for resolving keys to their node ids, and creating ids for objects where they don't exist.
 
