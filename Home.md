@@ -16,7 +16,6 @@ There are already some `TODO`'s in the code:
 * Websockets repeat all data, so all clients receive and store all data, this probably needs some filtering.
 * Options aren't passed in to Holster yet.
 * Storage is only on Node, need to add to browsers.
-* Putting `null` only updates a rel, should resolve nodes and remove them as well.
 
 ### Next steps
 
