@@ -19,7 +19,7 @@ There are already some `TODO`'s in the code:
 
 ### Next steps
 
-Besides these `TODO`'s in the code, there's some other work required to make Holster useful. First is a `listen()` or `on()`/`off()` methods for listening to changes on a key. I also mentioned above that the Holster API is responsible for resolving keys, but it returns data with references in it for nested objects. If it's role is to hide the underlying data structure, maybe it should resolve all references before returning?
+Besides these `TODO`'s in the code, there's some other work required to make Holster useful. First is a `listen()` or `on()`/`off()` methods for listening to changes on a key.
 
 I would like to add `indexedDB` so that the browser version is the same as the Node version. I'm not sure about `localStorage` as an option as it's so limited, but will at least make it possible to switch storage adapters. It should also continue to work without any storage in the browser.
 
