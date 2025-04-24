@@ -1,24 +1,23 @@
 ## Introduction
-Holster currently provides a simple API by calling for example, `const holster = Holster()` in either Node or the browser.
+Holster is a service that allows synchronizing data between devices using either Node.js or the browser.
 
-This provides access to the [API Functions](https://github.com/mblaney/holster/wiki/API) such as `holster.get()`, as well as `holster.wire` which provides access to another set of functions which are complimentary to the Holster API and use the wire specification directly. See the [examples folder](https://github.com/mblaney/holster/tree/main/examples) for how they can be used to achieve similar outcomes.
+It provides access to an [API](https://github.com/mblaney/holster/wiki/API) which has functions to `get()` and `put()` data, and `on()` to listen for updates. It also provides access to a lower level `holster.wire` API, which allows access to the wire specification used by WebSockets to communicate. See the [examples folder](https://github.com/mblaney/holster/tree/main/examples) for a comparison of how they can be used.
 
-The Holster API itself uses the wire API, but it's aim is to `get` only strings as keys and `put` a limited set of data types. These are the same as GunDB's data types, ie strings, numbers, objects, `true`, `false` and `null`. The graph data stored on disk consists of nodes referenced by id, which is what the wire API works with. This means the Holster API is responsible for resolving keys to their node ids, and creating ids for objects where they don't exist.
+The Holster API itself uses the wire API, but it aims to simplify requests by chaining keys and allows storing nested data. The allowed data types  are the same as GunDB's: strings, numbers, objects, `true`, `false` and `null`. The graph data stored on disk consists of nodes referenced by id, which is what the wire API works with. This means the Holster API is responsible for resolving keys to their node ids, and creating ids for objects where they don't exist.
 
 The wire API uses the store API, which is not exposed to the user. The store API also provides `get()` and `put()` methods which themselves call `radisk()`, the radix-on-disk function initially from [Porting Gun](https://github.com/gundb/port). I mention these layers because one of the goals of Holster is to make it easy to follow the code. Each layer can be run on it's own and has it's own tests. If there's a problem at any layer a test should be added that shows it was fixed.
 
 ### TODO
 
-There are already some `TODO`'s in the code:
+There are currently some `TODO`'s in the code:
 * The in-memory graph stores all puts, which means it will grow indefinitely over time.
-* Websockets repeat all data, so all clients receive and store all data, this probably needs some filtering.
-* Options aren't passed in to Holster yet.
-* Storage is only on Node, need to add to browsers.
+* WebSockets repeat all data, so all clients receive and store all data, this probably needs some filtering.
+* Need to pass more options in to Holster (WebSocket url, etc).
 
 ### Next steps
 
-I would like to add `indexedDB` next so that the browser version is the same as the Node version. I'm not sure about `localStorage` as an option as it's so limited, but will at least make it possible to switch storage adapters. It should also continue to work without any storage in the browser.
+Now that `indexedDB` is working in the browser, Holster would be usable in a web application if Gun's `SEA` was available. I'm hoping it can be incorporated from the existing GunDB code.
 
-After that I want to get something like `SEA` working, as it's a requirement for using Holster in a real web application. I'm hoping `indexedDB` and `SEA` can both be incorporated from the existing GunDB code. `Lex` is also currently only supported with the get item format, `{".": "item"}` it would be great to have the rest available. After that who knows maybe `DAM` will be possible too.
+`Lex` is also currently only supported with the get item format, `{".": "item"}` it would be great to have the rest available. After that who knows maybe `DAM` will be possible too.
 
 
