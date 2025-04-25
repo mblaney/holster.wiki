@@ -1,5 +1,5 @@
 ## Introduction
-Holster is a service that allows synchronizing data between devices using either Node.js or the browser.
+Holster is a service that allows synchronising data between devices using either Node.js or the browser.
 
 It provides access to an [API](https://github.com/mblaney/holster/wiki/API) which has functions to `get()` and `put()` data, and `on()` to listen for updates. It also provides access to a lower level `holster.wire` API, which allows access to the wire specification used by WebSockets to communicate. See the [examples folder](https://github.com/mblaney/holster/tree/main/examples) for a comparison of how they can be used.
 
