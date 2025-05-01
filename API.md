@@ -3,15 +3,18 @@
 The Holster API is made available by calling for example, `const holster = Holster()` in either Node.js or the browser. With Node.js you can create and run a file containing the following, which will run a WebSocket server that browsers can connect to:
 
 ```
-const Holster = require("./holster")
+import Holster from "./src/holster.js"
 const holster = Holster()
 ```
 
-In the browser, creating an html file that includes one of the webpack build files will start a WebSocket client to interact with the server:
+In the browser, creating an html file that loads the following JavaScript will start a WebSocket client to interact with the server:
 
 ```
-<script src="./build/holster.js"></script>
-<script>const holster = Holster()</script>
+<script type="module">
+  import Holster from "./src/holster.js"
+  const holster = Holster()
+  globalThis.holster = holster
+</script>
 ```
 
 ## Holster API Functions
