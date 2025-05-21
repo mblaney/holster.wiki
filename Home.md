@@ -1,7 +1,11 @@
 ## Introduction
 Holster is a service that allows synchronising data between devices using either Node.js or the browser.
 
-It provides access to an [API](https://github.com/mblaney/holster/wiki/API) which has functions to `get()` and `put()` data, and `on()` to listen for updates. It also provides access to a lower level `holster.wire` API, which allows access to the wire specification used by WebSockets to communicate. See the [examples folder](https://github.com/mblaney/holster/tree/main/examples) for a comparison of how they can be used.
+It provides access to an [API](https://github.com/mblaney/holster/wiki/API) which has functions to `get()` and `put()` data, and `on()` to listen for updates. It can write data to _"public space"_, which should only be used for testing or private applications, since it's available to all clients. It can also write data to _"user space"_ using the `holster.user` API, which will store data under user accounts and sign and verify all updates.
+
+The `holster.user` API relies heavily on the `SEA` API, which is also very useful in other applications using Holster, so those functions are made available via `holster.SEA` so you don't need to include it yourself.
+
+Holster also provides access to a lower level `holster.wire` API, which allows access to the wire specification used by WebSockets to communicate. See the [examples folder](https://github.com/mblaney/holster/tree/main/examples) for a comparison of how they can be used. There are also examples of how to use the `user` and `SEA` API's.
 
 The Holster API itself uses the wire API, but it aims to simplify requests by chaining keys and allows storing nested data. The allowed data types  are the same as GunDB's: strings, numbers, objects, `true`, `false` and `null`. The graph data stored on disk consists of nodes referenced by id, which is what the wire API works with. This means the Holster API is responsible for resolving keys to their node ids, and creating ids for objects where they don't exist.
 
@@ -16,8 +20,5 @@ There are currently some `TODO`'s in the code:
 
 ### Next steps
 
-Now that `indexedDB` is working in the browser, Holster would be usable in a web application if Gun's `SEA` was available. I'm hoping it can be incorporated from the existing GunDB code.
-
-`Lex` is also currently only supported with the get item format, `{".": "item"}` it would be great to have the rest available. After that who knows maybe `DAM` will be possible too.
-
-
+* `Lex` is currently only supported with the get item format, `{".": "item"}` it would be great to have the rest available. After that who knows maybe `DAM` will be possible too.
+* Start writing applications that user Holster!
