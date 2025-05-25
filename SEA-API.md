@@ -79,3 +79,51 @@ const dec = await holster.SEA.decrypt(enc, work)
 console.log(dec) // "hello work"
 ```
 
+Example using `work()` with callbacks:
+
+```
+holster.SEA.work("hello", work => {
+  holster.SEA.encrypt("hello work", work, enc => {
+    holster.SEA.decrypt(enc, work, dec => {
+      console.log(dec) // "hello work"
+    })
+  })
+})
+```
+
+### Secret
+
+`secret()` is passed two pair objects and an optional callback. It returns an object in pair format that is suitable for passing to `encrypt()` and `decrypt()`. The first pair object only needs to contain a user's public encryption key, `epub`. The second pair object needs both public and private encryption keys, so should be an authenticated user.
+
+Example using `secret()` with `await`:
+
+```
+const alice = await holster.SEA.pair()
+const bob = await holster.SEA.pair()
+// Alice creates a secret for Bob and uses it to encrypt a message.
+const to = await holster.SEA.secret(bob, alice)
+const enc = await holster.SEA.encrypt("shared data", to)
+
+// Bob can create the same secret and use it to read the message.
+const from = await holster.SEA.secret(alice, bob)
+const dec = await holster.SEA.decrypt(enc, from)
+console.log(dec) // "shared data"
+```
+
+Example using `secret()` with callbacks:
+
+```
+holster.SEA.pair(alice => {
+  holster.SEA.pair(bob => {
+    holster.SEA.secret(bob, alice, to => {
+      holster.SEA.encrypt("shared data", to, enc => {
+        holster.SEA.secret(alice, bob, from => {
+          holster.SEA.decrypt(enc, from, dec => {
+            console.log(dec) // "shared data"
+          })
+        })
+      })
+    })
+  })
+})
+```
