@@ -34,7 +34,7 @@ user.create("username", "password", console.log)
 
 ### Auth
 
-`auth()` has the same signature as `create()`, it's passed a username, password and an optional callback function. When a user successfully authenticates, their credentials are made available in the `user.is` object. This object includes their `username`, `pub` and `priv`, which are used for signing and verifying, and also `epub` and `epriv` which are used for encryption.
+`auth()` has the same signature as `create()`, it's passed a username, password and an optional callback function. When a user successfully authenticates, their credentials are made available in the `user.is` object. This object includes their `username`, `pub` and `priv`, which are used for signing and verifying, and also `epub` and `epriv` which are used for encryption. This object also meets the requirements of a "pair object" which is mentioned in the [SEA API](https://github.com/mblaney/holster/wiki/SEA-API) documentation, so an authenticated user can be passed to many of those functions via `user.is`.
 
 `auth()` returns `null` to your callback on success, and an error message on failure. Example request using `console.log` as the callback function:
 
