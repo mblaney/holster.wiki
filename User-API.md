@@ -8,12 +8,12 @@ const holster = Holster()
 const user = holster.user()
 ```
 
-In the browser, create an html file that loads the following JavaScript. Note that this also stores data in the browser using indexedDB:
+In the browser, create an html file that loads the following JavaScript:
 
 ```
 <script type="module">
   import Holster from "./src/holster.js"
-  const holster = Holster({indexedDB: true})
+  const holster = Holster()
   globalThis.holster = holster
 
   const user = holster.user()
@@ -78,4 +78,4 @@ user.delete("username", "password", console.log)
 
 ## Access user data on other accounts
 
-The Holster.user API can also be used to read data on other accounts. All you need is another user's public key, which you can track and store in your own application. You can then use `const user = holster.user(publicKey)` to create a user context. This is great for accessing system accounts for example, since you can structure the data for other users to access with known keys.
+The Holster.user API can also be used to read data on other accounts. All you need is another user's public key, which you can track and store in your own application. You can then use `const user = holster.user(public-key)` to create a user context. This is great for accessing system accounts for example, since you can structure the data for other users to access with known keys.
