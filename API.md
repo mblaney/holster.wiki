@@ -17,6 +17,16 @@ In the browser, creating an html file that loads the following JavaScript will s
 </script>
 ```
 
+## Holster options
+
+You can pass an options object into Holster when creating an instance. There are currently only two options available while Holster is still under development. The first is `secure`, which will prevent updates being written to disk if they're not signed by a user. The other option is `indexedDB` and applies to the browser only. If this option is provided then indexedDB will be used for storage in the browser, otherwise no browser storage is used and clients rely on the server for storage.
+
+Example of passing an options object to Holster:
+
+```
+const holster = Holster({indexedDB: true, secure: true})
+```
+
 ## Holster API Functions
 
 ### Get
