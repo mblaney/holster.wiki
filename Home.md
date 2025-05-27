@@ -11,14 +11,19 @@ The Holster API itself uses the wire API, but it aims to simplify requests by ch
 
 The wire API uses the store API, which is not exposed to the user. The store API also provides `get()` and `put()` methods which themselves call `radisk()`, the radix-on-disk function initially from [Porting Gun](https://github.com/gundb/port). I mention these layers because one of the goals of Holster is to make it easy to follow the code. Each layer can be run on it's own and has it's own tests. If there's a problem at any layer a test should be added that shows it was fixed.
 
-### TODO
+## Why Holster?
+Holster exists because the application I was working on that used GunDB was hitting some problems. The biggest issue seems to be that writing a lot of data to disk causes Radisk to stop returning acknowledgments and can lead to missing data or even unusable files. I spent a lot of time trying to fix this in the GunDB code and decided it wasn't possible without a lot of changes.
+
+Fortunately, the concept of how GunDB works and a lot of the current code was also available in Porting Gun. This code is not only a lot more readable, but Mark helpfully walks through it in a video from Nordic.js. This means Holster is still an implementation of the Gun specification and aims to have the same features in the future. The main goal at the moment however is readable code and test coverage. Load testing disk writes will also be more important than adding any new features.
+
+## TODO
 
 There are currently some `TODO`'s in the code:
 * The in-memory graph stores all puts, which means it will grow indefinitely over time.
 * WebSockets repeat all data, so all clients receive and store all data, this probably needs some filtering.
 * Need to pass more options in to Holster (WebSocket url, etc).
 
-### Next steps
+## Next steps
 
 * `Lex` is currently only supported with the get item format, `{".": "item"}` it would be great to have the rest available. After that who knows maybe `DAM` will be possible too.
 * Start writing applications that user Holster!
