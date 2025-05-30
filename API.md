@@ -27,11 +27,27 @@ Example of passing an options object to Holster:
 const holster = Holster({indexedDB: true, secure: true})
 ```
 
+## Lex
+
+Lex is a query object that can be passed to some of the API functions below. It allows a subset of properties on a node to be returned that match the query, otherwise the full node is returned when lex is not provided. It currently can't be chained with other function calls, which means it needs to be used with a callback function.
+
+The format is the same as GunDB, but only supports the query object specified with the `"."` property. There is currently no paging which GunDB allows with the `"%"` property. If a string is given rather than a query object, then an exact match will be made when checking a key. Query object options are:
+* `"*"`: For prefix match (cannot be used with other options).
+* `"<"`: For lexically less than or equal to
+* `">"`: For lexically greater than or equal to
+
+Example lex queries that will all match a property named "key":
+```
+{".": "key"}
+{".": {"*": "k"}}
+{".": {">": "j", "<": "m"}}
+```
+
 ## Holster API Functions
 
 ### Get
 
-`get()` is passed a key, an optional query object, and an optional callback function. The query object is referred to as _lex_, and currently only supports querying properties by exact match. Omitting the lex parameter will return the full node. The callback parameter is optional to support chained requests. It must be called before any other function available in the API.
+`get()` is passed a key, an optional lex query, and an optional callback function. The callback is optional to support chained requests. `get()` must be called before any other function available in the API.
 
 `get()` will return data to your callback on success, and `null` on failure. It logs errors rather than returning them. Example requests using `console.log` as the callback function:
 
@@ -64,12 +80,15 @@ holster.get("item").next("property", console.log)
 
 ### On
 
-`on()` is passed only a callback function, which is called whenever the data associated with the request changes. To associate the callback with a particular key, use a combination of `get()` and `next()` before calling `on()`. Example requests using `console.log` as the callback function:
+`on()` is passed an optional lex query and a callback function, which is called whenever the data associated with the request changes. To associate the callback with a particular node, use a combination of `get()` and `next()` before calling `on()`. Example requests using `console.log` as the callback function:
 
 ```
 holster.get("key").on(console.log)
 
 holster.get("item").next("property").on(console.log)
+
+// With lex.
+holster.get("item").on({".": {"*": "prop"}}, console.log)
 ```
 
 ### Off
