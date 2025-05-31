@@ -25,5 +25,6 @@ There are currently some `TODO`'s in the code:
 
 ## Next steps
 
-* `Lex` is currently only supported with the get item format, `{".": "item"}` it would be great to have the rest available. After that who knows maybe `DAM` will be possible too.
-* Start writing applications that user Holster!
+* Start writing applications that user Holster. This will help make sure existing functionality is working as expected, and will show what needs to be added next.
+* Introduce something like GunDB's panic tests to ensure Holster works under load testing.
+* Once Holster is working as expected with a single server, look at multiple peers, `DAM` and WebRTC from GunDB.
