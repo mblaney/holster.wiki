@@ -21,7 +21,6 @@ Fortunately, the concept of how GunDB works and a lot of the current code was al
 There are currently some `TODO`'s in the code:
 * The in-memory graph stores all puts, which means it will grow indefinitely over time.
 * WebSockets repeat all data, so all clients receive and store all data, this probably needs some filtering.
-* Need to pass more options in to Holster (WebSocket url, etc).
 
 ## Next steps
 
