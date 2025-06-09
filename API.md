@@ -61,7 +61,7 @@ Example lex queries that will all match a property named "key":
 holster.get("key", console.log)
 
 // With lex.
-holster.get("item", {".": "property"}, console.log)
+holster.get("item", {".": "property"}, console.log, {wait: 1000})
 ```
 
 ### Put
