@@ -53,7 +53,7 @@ Example lex queries that will all match a property named "key":
 
 ### Get
 
-`get()` is passed a key, an optional lex query, and an optional callback function. The callback is optional to support chained requests. `get()` must be called before any other function available in the API.
+`get()` can be passed up to four parameters: a key, an optional lex query, an optional callback function and an optional options object. The callback is optional to support chained requests. `get()` must be called before any other function available in the API. The options object currently only supports the `wait` property, which is a number in milliseconds to wait for a response to your query. The default is 100 milliseconds, but a query will only wait this long if no data is found.
 
 `get()` will return data to your callback on success, and `null` on failure. It logs errors rather than returning them. Example requests using `console.log` as the callback function:
 
@@ -78,7 +78,7 @@ holster.get("item").put({"property": true}, console.log)
 
 ### Next
 
-`next()` is used to chain queries to return nested data. It has the same signature as `get()`, taking a key, an optional lex query and an optional callback function. Providing a callback ends the query chain. It must be called after `get()` and can be called multiple times. Example request using `console.log` as the callback function:
+`next()` is used to chain queries to return nested data. It has the same signature as `get()`, taking a key, an optional lex query, an optional callback function and an optional options object. Providing a callback ends the query chain. It must be called after `get()` and can be called multiple times. Example request using `console.log` as the callback function:
 
 ```
 holster.get("item").next("property", console.log)
