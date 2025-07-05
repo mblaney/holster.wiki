@@ -86,12 +86,14 @@ holster.get("item").next("property", console.log)
 
 ### On
 
-`on()` is passed an optional lex query and a callback function, which is called whenever the data associated with the request changes. To associate the callback with a particular node, use a combination of `get()` and `next()` before calling `on()`. Example requests using `console.log` as the callback function:
+`on()` can be passed up to four parameters: an optional lex query, a callback function, an optional get boolean to return data immediately as well as listen, and an optional options object the same as `get()`. The callback will be called whenever the data associated with the request changes. To associate the callback with a particular node, use a combination of `get()` and `next()` before calling `on()`. Example requests using `console.log` as the callback function:
 
 ```
+// Wait for "key" to change.
 holster.get("key").on(console.log)
 
-holster.get("item").next("property").on(console.log)
+// Also returns data to the callback immediately.
+holster.get("item").next("property").on(console.log, true)
 
 // With lex.
 holster.get("item").on({".": {"*": "prop"}}, console.log)
