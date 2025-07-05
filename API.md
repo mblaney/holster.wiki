@@ -19,12 +19,12 @@ In the browser, creating an html file that loads the following JavaScript will s
 
 ## Holster options
 
-You can pass similar options to Holster as you can pass to GunDB. In the browser, if the option is a string it will be used as the peer to connect to. Holster does not rewrite the scheme to connect to peer WebSockets, so urls should start with `ws://` or `wss://` for secure connections. If options is an array, then Holster will try to connect to all the peers listed.
+You can pass similar options to Holster as you can pass to GunDB. In the browser, if the parameter to Holster is a string it will be used as the peer to connect to. Holster does not rewrite the scheme to connect to peer WebSockets, so urls should start with `ws://` or `wss://` for secure connections. If options is an array, then Holster will try to connect to all the peers listed. Both of these browser options are shorthand for providing a `peers` property in the options object. If none are provided then `localhost` will be used.
 
 Other options include:
 - `secure` if set to true then it will prevent updates being written to disk if they're not signed by a user.
 - `indexedDB` if set to true then indexedDB will be used for storage in the browser, otherwise no browser storage is used and clients rely on the server for storage.
-- `port` to pass in a port number other than the default `8765` (if `peers` or `server` aren't used).
+- `port` to pass in a port number other than the default `8765`.
 - `server` to pass in a socket connection to the WebSocket server.
 
 Example of passing an options object to Holster:
