@@ -66,7 +66,7 @@ holster.get("item", {".": "property"}, console.log, {wait: 1000})
 
 ### Put
 
-`put()` is passed a value to store and a callback function. The value can be a string, number, object, `true`, `false` or `null`. It will return an error to your callback if one occurs, or `null` on success. It must be called after `get()` and optionally `next()`. Example requests using `console.log` as the callback function:
+`put()` can be passed up to three parameters: a value to store, an optional `set` boolean flag and an optional callback function. The value can be a string, number, object, `true`, `false` or `null`. If you provide a `set` value and set it to true, the provided data will be added to the current node under a random key. This allows you to create a "set" in a similar way to calling `set()` from GunDB. Since Holster returns the full node, you can iterate over the entries in an object to retrieve your values. If you provide a callback, it will return an error if one occurs or `null` on success. It must be called after `get()` and optionally `next()`. Example requests using `console.log` as the callback function:
 
 ```
 // Put a string.
@@ -74,6 +74,9 @@ holster.get("key").put("value", console.log)
 
 // Put an object.
 holster.get("item").put({"property": true}, console.log)
+
+// Add an item to a set.
+holster.get("set").put("always a new entry", true, console.log)
 ```
 
 ### Next
