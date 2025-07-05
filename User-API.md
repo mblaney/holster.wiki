@@ -60,7 +60,7 @@ user.change("username", "password", "new password", console.log)
 
 ### Recall
 
-`recall()` is used to automatically log in a user from stored credentials. It is also passed an optional boolean value and will log an error if user credentials are not found in the specified storage. `recall()` also defaults to session storage if a parameter is not provided.
+`recall()` is used to automatically log in a user from stored credentials. It is not passed any parameters and will look for user credentials in both local storage and session storage.
 
 ### Leave
 
@@ -76,6 +76,18 @@ user.change("username", "password", "new password", console.log)
 user.delete("username", "password", console.log)
 ```
 
-## Access user data on other accounts
+### Get
 
-The Holster.user API can also be used to read data on other accounts. All you need is another user's public key, which you can track and store in your own application. You can then use `const user = holster.user(public-key)` to create a user context. This is great for accessing system accounts for example, since you can structure the data for other users to access with known keys.
+`user.get()` is very similar to the Holster `get()` function, except it can take an array of two parameters instead of a string for the key parameter. If a string is provided then the key is for data under the user's account, so they must be logged in to resolve the request. If an array is given then the first value must be a public key of an account and the second value is the key. The other parameters are the same and all optional: a lex object, a callback function and an options object. 
+
+```
+// Query data on my account after logging in:
+user.get("key", console.log)
+
+// Query data on another account, user does not need to be logged in:
+user.get(["public-key", "key"], console.log)
+```
+
+### The user API is an extension of the Holster API
+
+Besides replacing the Holster `get()` function, the user API is extended with all other properties of the Holster API. This means you can chain requests in exactly the same way to use `next()`, `put()`, `on()` and `off()` functions. The user API also has the same access to the wire API via `user.wire` and SEA functions via `user.SEA`.
