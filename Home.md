@@ -1,5 +1,5 @@
 ## Introduction
-Holster is a service that allows synchronising data between devices using Node, Deno, Bun or the browser.
+Holster is a service for synchronising data between devices using Node, Deno, Bun or the browser.
 
 It provides access to an [API](https://github.com/mblaney/holster/wiki/API) which has functions to `get()` and `put()` data, and `on()` to listen for updates. It can write data to _"public space"_, which should only be used for testing or private applications, since it's available to all clients to update. It can also write data to _"user space"_ using the [User API](https://github.com/mblaney/holster/wiki/User-API), which will store data under user accounts and sign and verify all updates.
 
