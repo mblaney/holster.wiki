@@ -18,8 +18,7 @@ Fortunately, the concept of how GunDB works and a lot of the current code was al
 
 ## TODO
 
-There are currently some `TODO`'s in the code:
-* The in-memory graph stores all puts, which means it will grow indefinitely over time.
+There's only one `TODO` left in the code:
 * WebSockets repeat all data, so all clients receive and store all data, this probably needs some filtering.
 
 ## Next steps
@@ -27,3 +26,4 @@ There are currently some `TODO`'s in the code:
 * Start writing applications that user Holster. This will help make sure existing functionality is working as expected, and will show what needs to be added next.
 * Introduce something like GunDB's panic tests to ensure Holster works under load testing.
 * Once Holster is working as expected with a single server, look at multiple peers, `DAM` and WebRTC from GunDB.
+* Look at splitting files. Holster currently uses single character file names which means file sizes don't have an upper limit.
