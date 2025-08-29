@@ -16,14 +16,9 @@ Holster exists because the application I was working on that used GunDB was hitt
 
 Fortunately, the concept of how GunDB works and a lot of the current code was also available in Porting Gun. This code is not only a lot more readable, but Mark helpfully walks through it in a video from Nordic.js. This means Holster is still an implementation of the Gun specification and aims to have the same features in the future. The main goal at the moment however is readable code and test coverage. Load testing disk writes will also be more important than adding any new features.
 
-## TODO
-
-There's only one `TODO` left in the code:
-* WebSockets repeat all data, so all clients receive and store all data, this probably needs some filtering.
-
 ## Next steps
 
-* Start writing applications that user Holster. This will help make sure existing functionality is working as expected, and will show what needs to be added next.
+* Write more applications that user Holster. This will help make sure existing functionality is working as expected, and will show what needs to be added next.
 * Introduce something like GunDB's panic tests to ensure Holster works under load testing.
 * Once Holster is working as expected with a single server, look at multiple peers, `DAM` and WebRTC from GunDB.
 * Look at splitting files. Holster currently uses single character file names which means file sizes don't have an upper limit.
