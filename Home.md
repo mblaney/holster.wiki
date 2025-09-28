@@ -21,4 +21,3 @@ Fortunately, the concept of how GunDB works and a lot of the current code was al
 * Write more applications that user Holster. This will help make sure existing functionality is working as expected, and will show what needs to be added next.
 * Introduce something like GunDB's panic tests to ensure Holster works under load testing.
 * Once Holster is working as expected with a single server, look at multiple peers, `DAM` and WebRTC from GunDB.
-* Look at splitting files. Holster currently uses single character file names which means file sizes don't have an upper limit.
