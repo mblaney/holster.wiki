@@ -19,13 +19,38 @@ In the browser, creating an html file that loads the following JavaScript will s
 
 ## Holster options
 
-You can pass similar options to Holster as you can pass to GunDB. In the browser, if the parameter to Holster is a string it will be used as the peer to connect to. Holster does not rewrite the scheme to connect to peer WebSockets, so urls should start with `ws://` or `wss://` for secure connections. If options is an array, then Holster will try to connect to all the peers listed. Both of these browser options are shorthand for providing a `peers` property in the options object. If none are provided then `localhost` will be used.
+You can pass similar options to Holster as you can pass to GunDB. In the browser, if the parameter to Holster is a string it will be used as the peer to connect to. Holster does not rewrite the scheme to connect to peer WebSockets, so urls should start with `ws://` or `wss://` for secure connections. If options is an array, then Holster will try to connect to all the peers listed. Both of these browser options are shorthand for providing a `peers` property in the options object.
 
-Other options include:
+**Core Options**
 - `secure` if set to true then it will prevent updates being written to disk if they're not signed by a user.
+- `peers` default is `["ws://localhost:8765"]` when not provided, or shorthand mentioned above is not used.
+
+**Storage Options**
+- `file` directory name for file storage, default is `radata`.
 - `indexedDB` if set to true then indexedDB will be used for storage in the browser, otherwise no browser storage is used and clients rely on the server for storage.
-- `port` to pass in a port number other than the default `8765`.
-- `server` to pass in a socket connection to the WebSocket server.
+- `store` allows custom storage interfaces to be written.
+
+**Radisk Options**
+- `batch` number of operations to batch before writing to disk, default is 100.
+- `write` wait time in milliseconds before writing batched data, default is 1.
+- `size` maximum file size on disk, default is 1MB.
+- `cache` enable in-memory caching of parsed files, default is true.
+- `memoryLimit` maximum memory in MB to use for cached files, default is 500.
+- `log` custom logging function, default is `console.log`.
+
+**Network Options**
+- `port` for WebSocket server, default is `8765`.
+- `server` existing HTTP server to attach WebSocket to.
+- `wss` existing WebSocket server can be passed in for testing.
+- `maxConnections` maximum WebSocket connections, default is 1000.
+- `maxMessageSize` maximum message size over WebSockets, default is 1MB.
+- `maxQueueLength` maximum length of client message queues, default is 1000.
+
+**Rate Limit Options**
+- `maxRequestsPerMinute` maximum requests per minute per client, default is 100.
+- `rateLimitWindow` rate limiting window in milliseconds, default is 60000
+- `disconnectThreshold` number of rate limit violations before disconnecting a client, default is 10.
+
 
 Example of passing an options object to Holster:
 
