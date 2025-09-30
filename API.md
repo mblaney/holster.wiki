@@ -44,13 +44,7 @@ You can pass similar options to Holster as you can pass to GunDB. In the browser
 - `wss` existing WebSocket server can be passed in for testing.
 - `maxConnections` maximum WebSocket connections, default is 1000.
 - `maxMessageSize` maximum message size over WebSockets, default is 1MB.
-- `maxQueueLength` maximum length of client message queues, default is 1000.
-
-**Rate Limit Options**
-- `maxRequestsPerMinute` maximum requests per minute per client, default is 100.
-- `rateLimitWindow` rate limiting window in milliseconds, default is 60000
-- `disconnectThreshold` number of rate limit violations before disconnecting a client, default is 10.
-
+- `maxQueueLength` maximum length of client message queues, default is 10000.
 
 Example of passing an options object to Holster:
 
