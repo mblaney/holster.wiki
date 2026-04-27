@@ -4,7 +4,7 @@ The Holster.user API is accessed by calling for example, `const user = holster.u
 
 ```
 import Holster from "./src/holster.js"
-const holster = Holster()
+const holster = Holster({port: 8765})
 const user = holster.user()
 ```
 
@@ -78,7 +78,7 @@ user.delete("username", "password", console.log)
 
 ### Get
 
-`user.get()` is very similar to the Holster `get()` function, except it can take an array of two parameters instead of a string for the key parameter. If a string is provided then the key is for data under the user's account, so they must be logged in to resolve the request. If an array is given then the first value must be a public key of an account and the second value is the key. The other parameters are the same and all optional: a lex object, a callback function and an options object. 
+`user.get()` is very similar to the Holster `get()` function, except it can take an array of two parameters instead of a string for the key parameter. If a string is provided then the key is for data under the user's account, so they must be logged in to resolve the request. If an array is given then the first value must be a public key of an account and the second value is the key. The other parameters are the same and both optional, ie. a lex object and a callback function.
 
 ```
 // Query data on my account after logging in:
