@@ -4,7 +4,7 @@ The Holster API is made available by calling for example, `const holster = Holst
 
 ```
 import Holster from "./src/holster.js"
-const holster = Holster()
+const holster = Holster({port: 8765})
 ```
 
 In the browser, creating an html file that loads the following JavaScript will start a WebSocket client to interact with the server:
@@ -39,7 +39,7 @@ You can pass similar options to Holster as you can pass to GunDB. In the browser
 - `log` custom logging function, default is `console.log`.
 
 **Network Options**
-- `port` for WebSocket server, default is `8765`.
+- `port` for WebSocket server.
 - `server` existing HTTP server to attach WebSocket to.
 - `wss` existing WebSocket server can be passed in for testing.
 - `maxConnections` maximum WebSocket connections, default is 1000.
@@ -72,7 +72,7 @@ Example lex queries that will all match a property named "key":
 
 ### Get
 
-`get()` can be passed up to four parameters: a key, an optional lex query, an optional callback function and an optional options object. The callback is optional to support chained requests. `get()` must be called before any other function available in the API. The options object currently only supports the `wait` property, which is a number in milliseconds to wait for a response to your query. The default is 100 milliseconds, but a query will only wait this long if no data is found.
+`get()` can be passed up to three parameters: a key, an optional lex query, and an optional callback function. The callback is optional to support chained requests. `get()` must be called before any other function available in the API.
 
 `get()` will return data to your callback on success, and `null` on failure. It logs errors rather than returning them. Example requests using `console.log` as the callback function:
 
@@ -80,7 +80,7 @@ Example lex queries that will all match a property named "key":
 holster.get("key", console.log)
 
 // With lex.
-holster.get("item", {".": "property"}, console.log, {wait: 1000})
+holster.get("item", {".": "property"}, console.log)
 ```
 
 ### Put
@@ -100,7 +100,7 @@ holster.get("set").put("always a new entry", true, console.log)
 
 ### Next
 
-`next()` is used to chain queries to return nested data. It has the same signature as `get()`, taking a key, an optional lex query, an optional callback function and an optional options object. Providing a callback ends the query chain. It must be called after `get()` and can be called multiple times. Example request using `console.log` as the callback function:
+`next()` is used to chain queries to return nested data. It has the same signature as `get()`, taking a key, an optional lex query, and an optional callback function. Providing a callback ends the query chain. It must be called after `get()` and can be called multiple times. Example request using `console.log` as the callback function:
 
 ```
 holster.get("item").next("property", console.log)
@@ -108,7 +108,7 @@ holster.get("item").next("property", console.log)
 
 ### On
 
-`on()` can be passed up to four parameters: an optional lex query, a callback function, an optional get boolean to return data immediately as well as listen, and an optional options object the same as `get()`. The callback will be called whenever the data associated with the request changes. To associate the callback with a particular node, use a combination of `get()` and `next()` before calling `on()`. Example requests using `console.log` as the callback function:
+`on()` can be passed up to three parameters: an optional lex query, a callback function, and an optional `get` boolean to return data immediately as well as listen. The callback will be called whenever the data associated with the request changes. To associate the callback with a particular node, use a combination of `get()` and `next()` before calling `on()`. Example requests using `console.log` as the callback function:
 
 ```
 // Wait for "key" to change.
