@@ -29,14 +29,15 @@ You can pass similar options to Holster as you can pass to GunDB. In the browser
 - `file` directory name for file storage, default is `radata`.
 - `indexedDB` if set to true then indexedDB will be used for storage in the browser, otherwise no browser storage is used and clients rely on the server for storage.
 - `store` allows custom storage interfaces to be written.
+- `userLimit` if set to true enabled per-user storage limits.
+- `defaultLimit` is the default per-user storage limit when `userLimit` is true. A numeric value in MB should be provided, defaults to 1. Setting the default to 0 will block storing user data unless they're specifically listed.  
 
 **Radisk Options**
 - `batch` number of operations to batch before writing to disk, default is 100.
 - `write` wait time in milliseconds before writing batched data, default is 1.
 - `size` maximum file size on disk, default is 1MB.
-- `cache` enable in-memory caching of parsed files, default is true.
 - `memoryLimit` maximum memory in MB to use for cached files, default is 500.
-- `log` custom logging function, default is `console.log`.
+- `maxGraphSize` maximum nodes to keep in the in-memory graph before eviction, default is 10000.
 
 **Network Options**
 - `port` for WebSocket server.
@@ -46,11 +47,17 @@ You can pass similar options to Holster as you can pass to GunDB. In the browser
 - `maxMessageSize` maximum message size over WebSockets, default is 1MB.
 - `maxQueueLength` maximum length of client message queues, default is 10000.
 
-Example of passing an options object to Holster:
+Example of passing an options object to Holster in the browser:
 
 ```
 const holster = Holster({indexedDB: true, secure: true})
 ```
+
+When running a relay you can increase the values used in some options to match the resources on your server:
+- `maxConnections` will drop connections after 1000 connected clients, increase to support more users.
+- `maxGraphSize` is the in-memory version of your graph data, increasing from 10000 will use more memory but reduce property lookup times.
+- `memoryLimit` is the memory used to cache storage files, increasing from 500MB will mean less reading from disk. Increasing to half the server's available memory will improve Holster's performance.
+- `defaultLimit` is the default per-user limit, it is 1MB for unlisted users. Increase to allow all accounts more storage when `userLimit` is also true. Per-user limits can be increased by adding account public keys to a `.user_limit.json` file created in the directory your application is running in. The format is: `{"public-key-1": 5, "public-key-2": 10}` to increase the storage limits to 5MB and 10MB respectively for the two accounts listed. Holster will create a `.user_storage.json` file in the same directory to track per-user storage, except the numbers in this file are stored in bytes. 
 
 ## Lex
 
