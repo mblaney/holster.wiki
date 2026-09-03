@@ -115,7 +115,7 @@ holster.get("item").next("property", console.log)
 
 ### On
 
-`on()` can be passed up to three parameters: an optional lex query, a callback function, and an optional `get` boolean to return data immediately as well as listen. The callback will be called whenever the data associated with the request changes. To associate the callback with a particular node, use a combination of `get()` and `next()` before calling `on()`. Example requests using `console.log` as the callback function:
+`on()` can be passed up to four parameters: an optional lex query, a callback function, an optional `get` boolean to return data immediately as well as listen, and lastly an `options` object. The callback will be called whenever the data associated with the request changes. To associate the callback with a particular node, use a combination of `get()` and `next()` before calling `on()`. The options object can be used to provide some boolean options which both default to `false`: `fast` can be set to `true` to only return results from the in-memory graph and `nested` can be set to true to also listen to updates on a child nodes. Example requests using `console.log` as the callback function:
 
 ```
 // Wait for "key" to change.
@@ -123,6 +123,9 @@ holster.get("key").on(console.log)
 
 // Also returns data to the callback immediately.
 holster.get("item").next("property").on(console.log, true)
+
+// Also fires the callback when there are updates on any children.
+holster.get("item").next("hasChildren").on(console.log, true, {nested: true})
 
 // With lex.
 holster.get("item").on({".": {"*": "prop"}}, console.log)
